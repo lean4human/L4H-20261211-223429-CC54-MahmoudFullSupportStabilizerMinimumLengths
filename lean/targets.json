@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-223429-CC54-MahmoudFullSupportStabilizerMinimumLengths",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every prime power $q$, determine the following two minimum positive lengths for full-support stabilizer codes over the alphabet $A_q=\\mathbb F_q^2$.\n\n1. The least $n$ for which there are full-support, trace-symplectically self-orthogonal additive codes $C,D\\le A_q^n$ and a Hamming-weight-preserving additive bijection $f:C\\to D$ that extends to no monomial transformation of $A_q^n$.\n2. The least $n$ for which there are full-support, trace-symplectically self-orthogonal additive codes $C,D\\le A_q^n$ that admit a Hamming-weight-preserving additive bijection and for which no monomial transformation of $A_q^n$ maps $C$ onto $D$.\n\nGive a uniform rule, such as an explicit formula or a terminating algorithm, that takes $q$ and returns both lengths. For each output, prove that a witness exists at that length and that every smaller positive length lacks the corresponding witness.",
+          "title": "Minimum lengths of full-support stabilizer counterexamples",
+          "value": "Determines the exact length at which a full-support stabilizer isometry can first fail to extend and the exact length at which a full-support pair can first be weight-isometric without monomial equivalence, for every prime-power qudit dimension."
+        },
+        "zh": {
+          "statement": "对每个素数幂 $q$，以 $A_q=\\mathbb F_q^2$ 为字母表，确定全支撑稳定子码的下列两个最小正长度。\n\n1. 求最小的 $n$，使得存在两个全支撑且关于迹辛型自正交的加性码 $C,D\\le A_q^n$，以及保持汉明重量的加性双射 $f:C\\to D$，且 $f$ 无法扩张为 $A_q^n$ 的单项变换。\n2. 求最小的 $n$，使得存在两个全支撑且关于迹辛型自正交的加性码 $C,D\\le A_q^n$，两者之间有保持汉明重量的加性双射，并且 $A_q^n$ 的任何单项变换都无法将 $C$ 映为 $D$。\n\n给出一条以 $q$ 为输入并返回这两个长度的统一规则，例如显式公式或停机算法。对每个输出，证明该长度有相应的见证，且所有更小的正长度均无相应的见证。",
+          "title": "全支撑稳定子反例的最小长度",
+          "value": "对每个素数幂量子元维数，分别确定全支撑稳定子码首次出现不可扩张等距映射，以及首次出现保重量等距但非单项等价码对的精确长度。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ali Assem Mahmoud"
+        ],
+        "locator": "Page Twelve, Section Six dot Two, item Two, final sentence",
+        "path": "README.md",
+        "prior_credit": "Ali Assem Mahmoud posed the general full-support question. In Theorem Five dot Three he determined the binary minimum for a non-extendable isometry over all stabilizer dimensions and the binary minimum for a monomially inequivalent pair within stabilizer dimension at most three.",
+        "revision": "1116c994ff2de3d9aa93981319d9e19133e3a68e",
+        "sha256": "df1fedd8a7fed8f1311adccc3aebd749ed6b7e0e6a3362a23241cdeef6426ef2"
+      },
+      "state": "preparing",
+      "target_digest": "8c3fb5c3b5581b9e51fbd668b96759b75ffa9c31f2d0783ee351334889868705"
+    }
+  }
 }
