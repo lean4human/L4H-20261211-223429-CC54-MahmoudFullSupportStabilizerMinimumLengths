@@ -31,8 +31,8 @@
         "locator": "Page Twelve, Section Six dot Two, item Two, final sentence",
         "path": "README.md",
         "prior_credit": "Ali Assem Mahmoud posed the general full-support question. In Theorem Five dot Three he determined the binary minimum for a non-extendable isometry over all stabilizer dimensions and the binary minimum for a monomially inequivalent pair within stabilizer dimension at most three.",
-        "revision": "1116c994ff2de3d9aa93981319d9e19133e3a68e",
-        "sha256": "df1fedd8a7fed8f1311adccc3aebd749ed6b7e0e6a3362a23241cdeef6426ef2"
+        "revision": "26caba2080f47330e613d14879c58e4c34a4c037",
+        "sha256": "d50e8d3f9f5d2a63503cd4a2dcb2d5eb53c23a99c46cb4c50062da179802098c"
       },
       "state": "preparing",
       "target_digest": "8c3fb5c3b5581b9e51fbd668b96759b75ffa9c31f2d0783ee351334889868705"
