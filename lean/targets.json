@@ -24,6 +24,30 @@
           "value": "对每个素数幂量子元维数，分别确定全支撑稳定子码首次出现不可扩张等距映射，以及首次出现保重量等距但非单项等价码对的精确长度。"
         }
       },
+      "review": {
+        "boundary_cases": "The witness sets require positive length. Degree one is included. The first binary minimum pools all stabilizer dimensions, and the second binary minimum proved in the source comes with a dimension bound.",
+        "correspondence": {
+          "conclusion": "The uniform rule outputs the first positive witness length for a nonextendable isometry and the first positive witness length for a weight-isometric, monomially inequivalent pair.",
+          "correspondence": "One witness class forbids agreement with the chosen isometry on all source words. The other forbids a monomial action carrying the source code onto the entire target code. Both least elements require membership and a lower bound.",
+          "definitions": "The label alphabet is the square of the finite field. The code pairing is the field trace of the sum of coordinate alternating forms. A permutation followed by linear symplectic coordinate maps gives the monomial action.",
+          "hypotheses": "Both codes are additive subgroups at a common positive length, and each is trace-symplectically self-orthogonal and full-support. The isometry is an additive bijection preserving Hamming weight on every source word.",
+          "reviewer": "site-review-TWo3E77SE6NWlR-sEY7e85TU8AcFFrMuGE63aOiQGTc",
+          "scope": "All prime powers and all stabilizer dimensions enter the general problem. In the binary background, the known value of five for pairs applies to stabilizer dimension at most three and supplies an unrestricted upper bound.",
+          "source_statement": "The final sentence of item two in the open-problems section asks for two full-support minimum lengths over general prime powers. The first two parts of the full-support theorem identify the two witness types."
+        },
+        "dependencies": "The target imports Mathlib for finite fields, additive subgroups, additive and linear equivalences, cardinality, computability and least elements. The related four-dimensional refutation addresses a separate conjectural value.",
+        "domains": "The finite field is determined by the prime and positive extension degree. Words are functions on a finite coordinate set. The rule takes natural numbers, with its outputs constrained on prime powers.",
+        "evidence": {
+          "audit_sha256": "039256e6ba05753cd70167923b4b7497dbda296712a749344a649cdf01f4813a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4443d84d1644fe538c37c4b510c4ff87f8176a9793c930c09817803f2bc43628"
+        },
+        "nonvacuity": "Each output must belong to its witness set and be at most every member. The witness tests at any fixed prime power and length range over finite sets. Establishing both witnesses for every prime power is part of the obligation.",
+        "preparer": "site-publication-26caba2080f47330e613d14879c58e4c34a4c037",
+        "reviewer": "site-review-TWo3E77SE6NWlR-sEY7e85TU8AcFFrMuGE63aOiQGTc",
+        "source_sha256": "d50e8d3f9f5d2a63503cd4a2dcb2d5eb53c23a99c46cb4c50062da179802098c",
+        "target_digest": "8c3fb5c3b5581b9e51fbd668b96759b75ffa9c31f2d0783ee351334889868705"
+      },
       "source": {
         "authors": [
           "Ali Assem Mahmoud"
@@ -34,7 +58,7 @@
         "revision": "26caba2080f47330e613d14879c58e4c34a4c037",
         "sha256": "d50e8d3f9f5d2a63503cd4a2dcb2d5eb53c23a99c46cb4c50062da179802098c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8c3fb5c3b5581b9e51fbd668b96759b75ffa9c31f2d0783ee351334889868705"
     }
   }
