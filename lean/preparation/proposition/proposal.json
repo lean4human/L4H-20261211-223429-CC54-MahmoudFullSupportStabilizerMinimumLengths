@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every prime power $q$, determine the following two minimum positive lengths for full-support stabilizer codes over the alphabet $A_q=\\mathbb F_q^2$.",
+      "id": "prime-power-domain",
+      "lean_fragment": "    ∀ (p degree : ℕ) (prime : Nat.Prime p), 0 < degree →\n      letI : Fact (Nat.Prime p) := ⟨prime⟩\n      let K := GaloisField p degree\n      let Alphabet := K × K\n      let Word := fun n : ℕ => Fin n → Alphabet",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For words $u=((a_i,b_i))_{i=1}^n$ and $v=((a'_i,b'_i))_{i=1}^n$, the trace-symplectic pairing is\n$$\n\\langle u,v\\rangle=\\operatorname{Tr}_{\\mathbb F_q/\\mathbb F_p}\n\\left(\\sum_{i=1}^n(a_i b'_i-a'_i b_i)\\right).\n$$\nSelf-orthogonality requires this pairing to vanish on all pairs of words in each code. A monomial transformation sends $u$ to $(\\tau_i(u_{\\pi^{-1}(i)}))_{i=1}^n$, where $\\pi\\in S_n$ and $\\tau_i\\in\\operatorname{Sp}(2,q)=\\operatorname{SL}(2,q)$.",
+      "id": "trace-self-orthogonality",
+      "lean_fragment": "      let alternating := fun (u v : Alphabet) => u.1 * v.2 - v.1 * u.2\n      let trace := fun (a : K) => (Finset.range degree).sum (fun j => a ^ (p ^ j))\n      let admissible := fun (n : ℕ) (C : AddSubgroup (Word n)) =>\n        (∀ u v : C,\n          trace ((Finset.univ : Finset (Fin n)).sum\n            (fun i => alternating (u.val i) (v.val i))) = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $q=p^r$ with $p$ prime and $r\\ge 1$. The codes and the bijection are additive, equivalently $\\mathbb F_p$-linear. A code is full-support if for every coordinate $i$ it contains a word $u$ with $u_i\\ne 0$. Both codes must satisfy this condition. The Hamming weight of $u$ is the number of its nonzero coordinates, and the bijection preserves this weight for every codeword.",
+      "id": "additivity-support-and-weight",
+      "lean_fragment": "      let admissible := fun (n : ℕ) (C : AddSubgroup (Word n)) =>\n        (∀ u v : C,\n          trace ((Finset.univ : Finset (Fin n)).sum\n            (fun i => alternating (u.val i) (v.val i))) = 0) ∧\n        (∀ i : Fin n, ∃ u : C, u.val i ≠ 0)\n      let weight := fun (n : ℕ) (u : Word n) =>\n        Nat.card {i : Fin n // u i ≠ 0}\n      let preservesWeight := fun (n : ℕ) (C D : AddSubgroup (Word n)) (f : C ≃+ D) =>\n        ∀ u : C, weight n (f u).val = weight n u.val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Self-orthogonality requires this pairing to vanish on all pairs of words in each code. A monomial transformation sends $u$ to $(\\tau_i(u_{\\pi^{-1}(i)}))_{i=1}^n$, where $\\pi\\in S_n$ and $\\tau_i\\in\\operatorname{Sp}(2,q)=\\operatorname{SL}(2,q)$.",
+      "id": "monomial-action",
+      "lean_fragment": "      let symplectic := fun (t : Alphabet ≃ₗ[K] Alphabet) =>\n        ∀ u v : Alphabet, alternating (t u) (t v) = alternating u v\n      let action := fun (n : ℕ) (π : Fin n ≃ Fin n)\n          (t : Fin n → (Alphabet ≃ₗ[K] Alphabet)) (u : Word n) (i : Fin n) =>\n        t i (u (π.symm i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. The least $n$ for which there are full-support, trace-symplectically self-orthogonal additive codes $C,D\\le A_q^n$ and a Hamming-weight-preserving additive bijection $f:C\\to D$ that extends to no monomial transformation of $A_q^n$.",
+      "id": "first-witness-lengths",
+      "lean_fragment": "      let isometryLengths : Set ℕ := {n | 0 < n ∧\n        ∃ C D : AddSubgroup (Word n), admissible n C ∧ admissible n D ∧\n          ∃ f : C ≃+ D, preservesWeight n C D f ∧\n            ¬ ∃ (π : Fin n ≃ Fin n) (t : Fin n → (Alphabet ≃ₗ[K] Alphabet)),\n              (∀ i, symplectic (t i)) ∧\n              (∀ u : C, action n π t u.val = (f u).val)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. The least $n$ for which there are full-support, trace-symplectically self-orthogonal additive codes $C,D\\le A_q^n$ that admit a Hamming-weight-preserving additive bijection and for which no monomial transformation of $A_q^n$ maps $C$ onto $D$.",
+      "id": "second-witness-lengths",
+      "lean_fragment": "      let pairLengths : Set ℕ := {n | 0 < n ∧\n        ∃ C D : AddSubgroup (Word n), admissible n C ∧ admissible n D ∧\n          (∃ f : C ≃+ D, preservesWeight n C D f) ∧\n          ¬ ∃ (π : Fin n ≃ Fin n) (t : Fin n → (Alphabet ≃ₗ[K] Alphabet)),\n            (∀ i, symplectic (t i)) ∧\n            Set.image (action n π t) (C : Set (Word n)) = (D : Set (Word n))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Give a uniform rule, such as an explicit formula or a terminating algorithm, that takes $q$ and returns both lengths. For each output, prove that a witness exists at that length and that every smaller positive length lacks the corresponding witness.",
+      "id": "uniform-rule",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ minimumLengths : ℕ → ℕ × ℕ,\n    Computable minimumLengths ∧\n    ∀ (p degree : ℕ) (prime : Nat.Prime p), 0 < degree →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Give a uniform rule, such as an explicit formula or a terminating algorithm, that takes $q$ and returns both lengths. For each output, prove that a witness exists at that length and that every smaller positive length lacks the corresponding witness.",
+      "id": "attainment-and-lower-bounds",
+      "lean_fragment": "      IsLeast isometryLengths (minimumLengths (p ^ degree)).1 ∧\n        IsLeast pairLengths (minimumLengths (p ^ degree)).2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-26caba2080f47330e613d14879c58e4c34a4c037",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for a uniform computable rule taking the qudit dimension as input. Both outputs require an attaining witness and a proof that every shorter positive length lacks the corresponding witness.",
+      "credit": "Ali Assem Mahmoud asked for both full-support minima in the final sentence of open-problems item two. He established the first binary minimum over all stabilizer dimensions and the second binary minimum within stabilizer dimension at most three.",
+      "motivation": "A weight-preserving isometry may fail to extend even when its two full-support codes are monomially equivalent. The two minima locate the first occurrence of each obstruction at every qudit dimension.",
+      "statement": "For every prime power $q$, determine the following two minimum positive lengths for full-support stabilizer codes over the alphabet $A_q=\\mathbb F_q^2$.\n\n1. The least $n$ for which there are full-support, trace-symplectically self-orthogonal additive codes $C,D\\le A_q^n$ and a Hamming-weight-preserving additive bijection $f:C\\to D$ that extends to no monomial transformation of $A_q^n$.\n2. The least $n$ for which there are full-support, trace-symplectically self-orthogonal additive codes $C,D\\le A_q^n$ that admit a Hamming-weight-preserving additive bijection and for which no monomial transformation of $A_q^n$ maps $C$ onto $D$.\n\nGive a uniform rule, such as an explicit formula or a terminating algorithm, that takes $q$ and returns both lengths. For each output, prove that a witness exists at that length and that every smaller positive length lacks the corresponding witness.",
+      "title": "Minimum lengths of full-support stabilizer counterexamples"
+    },
+    "zh": {
+      "contribution": "形式化目标要求一条以量子元维数为输入的统一可计算规则。对于每项输出，都须证明相应长度可以达到，并排除所有更小正长度。",
+      "credit": "阿里·阿塞姆·马哈茂德在论文开放问题第二项末句提出一般情形的两个全支撑最小长度。他确定了不限稳定子维数时的第一类二元最小值，以及稳定子维数至多为三时的第二类二元最小值。",
+      "motivation": "即使两个全支撑稳定子码彼此单项等价，其中一条保重量等距映射也可能无法扩张。两个最小长度分别刻画两种障碍在每个量子元维数下首次出现的位置。",
+      "statement": "对每个素数幂 $q$，以 $A_q=\\mathbb F_q^2$ 为字母表，确定全支撑稳定子码的下列两个最小正长度。\n\n1. 求最小的 $n$，使得存在两个全支撑且关于迹辛型自正交的加性码 $C,D\\le A_q^n$，以及保持汉明重量的加性双射 $f:C\\to D$，且 $f$ 无法扩张为 $A_q^n$ 的单项变换。\n2. 求最小的 $n$，使得存在两个全支撑且关于迹辛型自正交的加性码 $C,D\\le A_q^n$，两者之间有保持汉明重量的加性双射，并且 $A_q^n$ 的任何单项变换都无法将 $C$ 映为 $D$。\n\n给出一条以 $q$ 为输入并返回这两个长度的统一规则，例如显式公式或停机算法。对每个输出，证明该长度有相应的见证，且所有更小的正长度均无相应的见证。",
+      "title": "全支撑稳定子反例的最小长度"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-223429-CC54-MahmoudFullSupportStabilizerMinimumLengths",
+  "review_scope": {
+    "boundary_cases": "The witness sets require positive length. Degree one is included. The first binary minimum pools all stabilizer dimensions, and the second binary minimum proved in the source comes with a dimension bound.",
+    "correspondence": {
+      "conclusion": "The uniform rule outputs the first positive witness length for a nonextendable isometry and the first positive witness length for a weight-isometric, monomially inequivalent pair.",
+      "correspondence": "One witness class forbids agreement with the chosen isometry on all source words. The other forbids a monomial action carrying the source code onto the entire target code. Both least elements require membership and a lower bound.",
+      "definitions": "The label alphabet is the square of the finite field. The code pairing is the field trace of the sum of coordinate alternating forms. A permutation followed by linear symplectic coordinate maps gives the monomial action.",
+      "hypotheses": "Both codes are additive subgroups at a common positive length, and each is trace-symplectically self-orthogonal and full-support. The isometry is an additive bijection preserving Hamming weight on every source word.",
+      "reviewer": "site-review-TWo3E77SE6NWlR-sEY7e85TU8AcFFrMuGE63aOiQGTc",
+      "scope": "All prime powers and all stabilizer dimensions enter the general problem. In the binary background, the known value of five for pairs applies to stabilizer dimension at most three and supplies an unrestricted upper bound.",
+      "source_statement": "The final sentence of item two in the open-problems section asks for two full-support minimum lengths over general prime powers. The first two parts of the full-support theorem identify the two witness types."
+    },
+    "dependencies": "The target imports Mathlib for finite fields, additive subgroups, additive and linear equivalences, cardinality, computability and least elements. The related four-dimensional refutation addresses a separate conjectural value.",
+    "domains": "The finite field is determined by the prime and positive extension degree. Words are functions on a finite coordinate set. The rule takes natural numbers, with its outputs constrained on prime powers.",
+    "nonvacuity": "Each output must belong to its witness set and be at most every member. The witness tests at any fixed prime power and length range over finite sets. Establishing both witnesses for every prime power is part of the obligation.",
+    "preparer": "site-publication-26caba2080f47330e613d14879c58e4c34a4c037",
+    "reviewer": "site-review-TWo3E77SE6NWlR-sEY7e85TU8AcFFrMuGE63aOiQGTc",
+    "source_sha256": "d50e8d3f9f5d2a63503cd4a2dcb2d5eb53c23a99c46cb4c50062da179802098c",
+    "target_digest": "8c3fb5c3b5581b9e51fbd668b96759b75ffa9c31f2d0783ee351334889868705"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ali Assem Mahmoud"
+    ],
+    "locator": "Page Twelve, Section Six dot Two, item Two, final sentence",
+    "path": "README.md",
+    "prior_credit": "Ali Assem Mahmoud posed the general full-support question. In Theorem Five dot Three he determined the binary minimum for a non-extendable isometry over all stabilizer dimensions and the binary minimum for a monomially inequivalent pair within stabilizer dimension at most three.",
+    "revision": "26caba2080f47330e613d14879c58e4c34a4c037",
+    "sha256": "d50e8d3f9f5d2a63503cd4a2dcb2d5eb53c23a99c46cb4c50062da179802098c"
+  },
+  "source_digest": "d50e8d3f9f5d2a63503cd4a2dcb2d5eb53c23a99c46cb4c50062da179802098c",
+  "sources": {
+    "README.md": {
+      "sha256": "d50e8d3f9f5d2a63503cd4a2dcb2d5eb53c23a99c46cb4c50062da179802098c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ minimumLengths : ℕ → ℕ × ℕ,\n    Computable minimumLengths ∧\n    ∀ (p degree : ℕ) (prime : Nat.Prime p), 0 < degree →\n      letI : Fact (Nat.Prime p) := ⟨prime⟩\n      let K := GaloisField p degree\n      let Alphabet := K × K\n      let Word := fun n : ℕ => Fin n → Alphabet\n      let alternating := fun (u v : Alphabet) => u.1 * v.2 - v.1 * u.2\n      let trace := fun (a : K) => (Finset.range degree).sum (fun j => a ^ (p ^ j))\n      let admissible := fun (n : ℕ) (C : AddSubgroup (Word n)) =>\n        (∀ u v : C,\n          trace ((Finset.univ : Finset (Fin n)).sum\n            (fun i => alternating (u.val i) (v.val i))) = 0) ∧\n        (∀ i : Fin n, ∃ u : C, u.val i ≠ 0)\n      let weight := fun (n : ℕ) (u : Word n) =>\n        Nat.card {i : Fin n // u i ≠ 0}\n      let preservesWeight := fun (n : ℕ) (C D : AddSubgroup (Word n)) (f : C ≃+ D) =>\n        ∀ u : C, weight n (f u).val = weight n u.val\n      let symplectic := fun (t : Alphabet ≃ₗ[K] Alphabet) =>\n        ∀ u v : Alphabet, alternating (t u) (t v) = alternating u v\n      let action := fun (n : ℕ) (π : Fin n ≃ Fin n)\n          (t : Fin n → (Alphabet ≃ₗ[K] Alphabet)) (u : Word n) (i : Fin n) =>\n        t i (u (π.symm i))\n      let isometryLengths : Set ℕ := {n | 0 < n ∧\n        ∃ C D : AddSubgroup (Word n), admissible n C ∧ admissible n D ∧\n          ∃ f : C ≃+ D, preservesWeight n C D f ∧\n            ¬ ∃ (π : Fin n ≃ Fin n) (t : Fin n → (Alphabet ≃ₗ[K] Alphabet)),\n              (∀ i, symplectic (t i)) ∧\n              (∀ u : C, action n π t u.val = (f u).val)}\n      let pairLengths : Set ℕ := {n | 0 < n ∧\n        ∃ C D : AddSubgroup (Word n), admissible n C ∧ admissible n D ∧\n          (∃ f : C ≃+ D, preservesWeight n C D f) ∧\n          ¬ ∃ (π : Fin n ≃ Fin n) (t : Fin n → (Alphabet ≃ₗ[K] Alphabet)),\n            (∀ i, symplectic (t i)) ∧\n            Set.image (action n π t) (C : Set (Word n)) = (D : Set (Word n))}\n      IsLeast isometryLengths (minimumLengths (p ^ degree)).1 ∧\n        IsLeast pairLengths (minimumLengths (p ^ degree)).2\n",
+    "state": "preparing",
+    "target_digest": "8c3fb5c3b5581b9e51fbd668b96759b75ffa9c31f2d0783ee351334889868705"
+  },
+  "target_id": "proposition"
+}

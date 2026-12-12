@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Extension degree one is included, and the input two is included. The rule has arbitrary values outside prime powers.",
+      "clause": "prime-power-domain",
+      "conclusion": "Correctness is evaluated on the prime raised to the extension degree, and both outputs use that same dimension.",
+      "definitions": "The alphabet is the product of the finite field with itself. The word length specifies a finite coordinate type.",
+      "dependencies": "Mathlib supplies the Galois field and finite index type. The cardinality of the field is the indicated prime power.",
+      "hypotheses": "Primality supplies the finite field instance. Positive degree makes the field order the indicated prime power.",
+      "nonvacuity": "Both least-element assertions still require a witness at any valid input, which includes the binary field.",
+      "quantifiers": "Every prime and positive degree is quantified, covering all prime power dimensions.",
+      "scope_and_credit": "The field alphabet comes from Mahmoud’s preliminaries, and the general prime-power scope comes from item two’s final sentence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In degree one the trace is the identity. In characteristic two the subtraction has its usual characteristic-two interpretation.",
+      "clause": "trace-self-orthogonality",
+      "conclusion": "The sum of Frobenius conjugates is the trace embedded in the extension field, so its vanishing is equivalent to vanishing in the prime field.",
+      "definitions": "The form uses the product of the first component of one label and the second of the other, minus the swapped product, summed over coordinates.",
+      "dependencies": "Finite sums and exponentiation in the field give the coordinate sum and trace. The word values come from the subgroup subtype.",
+      "hypotheses": "The degree is positive and the pairing is evaluated on words in an additive subgroup of the given length.",
+      "nonvacuity": "The zero word gives some vanishing pairs, but the requirement ranges over the entire subgroup on each side.",
+      "quantifiers": "For all ordered pairs of words in a code the pairing must vanish, and the condition applies separately to each code.",
+      "scope_and_credit": "Mahmoud specifies the trace-symplectic form and the stabilizer self-orthogonality condition in Section Two dot One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At positive length a zero code fails the support test. The supporting word may vary with the coordinate and side.",
+      "clause": "additivity-support-and-weight",
+      "conclusion": "The support predicate excludes any identically zero coordinate, and the isometry predicate equates the two nonzero coordinate counts.",
+      "definitions": "Additive subgroups and their additive equivalences are prime-field linear codes and bijections. Hamming weight counts the nonzero labels.",
+      "dependencies": "Mathlib supplies additive subgroups and equivalences. The nonzero coordinate subtype is finite, so its natural cardinality is Hamming weight.",
+      "hypotheses": "The codes share a length, both satisfy the admissibility conditions, and the bijection has those codes as its precise domain and codomain.",
+      "nonvacuity": "A witness at the returned length still requires the obstruction as well as two admissible codes and an isometry.",
+      "quantifiers": "On either side, each coordinate must admit some word with a nonzero label there. Weight preservation ranges over every source word.",
+      "scope_and_credit": "The author defines additivity and Hamming weight in the preliminaries and full support at the start of Section Five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length one the coordinate permutation is trivial and the coordinate symplectic requirement still applies.",
+      "clause": "monomial-action",
+      "conclusion": "In two dimensions the form-preservation condition is equivalent to determinant one, giving the stated special linear group.",
+      "definitions": "The map reads from the inverse permutation position and applies the coordinate equivalence. Preserving the alternating form defines the symplectic group.",
+      "dependencies": "Mathlib equivalences describe the permutation and automorphisms, and the displayed alternating form supplies the exact symplectic predicate.",
+      "hypotheses": "The equivalences are linear over the extension field, and form preservation is required on every pair of labels.",
+      "nonvacuity": "The identity action belongs to the group, so the obstruction tests failure against a genuine nonempty group of candidate actions.",
+      "quantifiers": "A candidate action uses a permutation and one linear symplectic equivalence for each output coordinate.",
+      "scope_and_credit": "The group is from Mahmoud’s Definition Two dot One. His remark about the larger additive group refers to particular nonextension results.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length zero is excluded. The binary value four is a single minimum over all stabilizer dimensions, as shown in Part One of the theorem.",
+      "clause": "first-witness-lengths",
+      "conclusion": "The obstruction is the negation of a pointwise implementation of the isometry by permitted coordinate maps and a permutation.",
+      "definitions": "The first witness set is defined by failure to extend this chosen bijection to a monomial action on the whole ambient word space.",
+      "dependencies": "The clause uses the preceding admissibility, weight and action definitions and the final least-element predicate for its exact minimum.",
+      "hypotheses": "The codes obey both the full-support and self-orthogonality conditions, and the chosen map preserves every source word’s weight.",
+      "nonvacuity": "The final least-element condition forces a witness at the output. The paper’s length-four example allows the underlying codes to be monomially equivalent.",
+      "quantifiers": "At a positive length, there exist two admissible codes and a selected weight-preserving additive bijection. No allowed action agrees with it on all source words.",
+      "scope_and_credit": "Mahmoud distinguishes this isometry obstruction in Theorem Five dot Three, part one, and generalizes its minimum in open-problems item two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The theorem’s binary value five has a dimension-at-most-three restriction. The general witness set pools dimensions and excludes zero length.",
+      "clause": "second-witness-lengths",
+      "conclusion": "The negated existence asserts that no permitted permutation and coordinate maps yield equality of the image with the target code.",
+      "definitions": "Set image compares the entire source code under the action with the target code in the common ambient word space.",
+      "dependencies": "The witness clause uses the common monomial action and Mathlib set image. The weight-preserving isometry is a separate existential.",
+      "hypotheses": "Each code is full-support and self-orthogonal, and the independent isometry witness must preserve all source word weights.",
+      "nonvacuity": "Both codes must exist at the output length. Since an additive isometry is surjective, any extension of it would give the prohibited image equality.",
+      "quantifiers": "At a positive length, some additive isometry exists between two admissible codes. Every allowed monomial action fails to send the source onto the target code.",
+      "scope_and_credit": "This is the obstruction in Mahmoud’s Theorem Five dot Three, part two, and the second minimum generalized in open-problems item two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Recognizing prime powers is decidable. Other natural inputs may be assigned arbitrary default outputs.",
+      "clause": "uniform-rule",
+      "conclusion": "Both outputs must be produced by the same rule and are checked against their respective least-element conditions.",
+      "definitions": "The function takes a natural input and returns a pair of natural numbers. Computability captures an effective formula or terminating algorithm.",
+      "dependencies": "Effective finite field arithmetic and finite searches over subgroups, bijections, permutations and coordinate maps justify the uniform search interpretation.",
+      "hypotheses": "The correctness obligation is imposed on every prime and positive degree. The evaluated input is the corresponding prime power.",
+      "nonvacuity": "At any fixed valid dimension and length, witness tests range over finite sets. If both witness sets are inhabited at every valid input, an increasing length search terminates.",
+      "quantifiers": "One computable function is chosen before quantifying the prime and degree, so it applies uniformly to every valid dimension.",
+      "scope_and_credit": "The manuscript specifies a computable rule as the formal reading of Mahmoud’s request to determine both lengths for general qudit dimension.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is excluded by witness-set membership. Correctness is required across all prime powers and stabilizer dimensions.",
+      "clause": "attainment-and-lower-bounds",
+      "conclusion": "Each component has a corresponding witness and every smaller positive candidate fails the witness test for that component.",
+      "definitions": "The first projection selects the isometry length and the second selects the pair length. The least-element predicate couples attainment and the lower bound.",
+      "dependencies": "The final two predicates use Mathlib’s least-element notion in the natural order, applied to the witness sets defined above.",
+      "hypotheses": "The sets include positive lengths and the witness conditions stated in the earlier clauses. Both least-element obligations apply at the same input.",
+      "nonvacuity": "The membership conjunct prevents an empty witness set from satisfying the goal. A lower bound alone would leave the requested value undetermined.",
+      "quantifiers": "At each prime-power input, both outputs must be members of their respective witness sets and be at most every member of those sets.",
+      "scope_and_credit": "The lower bounds and attainment formalize the exact minima requested by Mahmoud in the final sentence of the second open problem.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4443d84d1644fe538c37c4b510c4ff87f8176a9793c930c09817803f2bc43628",
+  "repository": "lean4human/L4H-20261211-223429-CC54-MahmoudFullSupportStabilizerMinimumLengths",
+  "reviewer_operation": "site-review-TWo3E77SE6NWlR-sEY7e85TU8AcFFrMuGE63aOiQGTc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The final sentence of item two asks for both full-support minima over general prime powers. Section Two of Mahmoud’s paper defines the alphabet, trace form, additivity, Hamming weight and monomial group. Section Five distinguishes the isometry and code-pair obstructions and gives the scopes of the known binary minima. Both sides of every witness satisfy the support and self-orthogonality conditions. The target implements the two exact outputs by attainment and universal lower bounds. For each length and field the witness tests are finite, so once existence at each input is established an increasing search can return both minima. The adjacent minimum without full support and the fixed-dimension gap question have separate original locations.",
+  "source_digest": "d50e8d3f9f5d2a63503cd4a2dcb2d5eb53c23a99c46cb4c50062da179802098c",
+  "target_id": "proposition"
+}
